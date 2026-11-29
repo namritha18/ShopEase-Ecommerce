@@ -8,7 +8,7 @@ import {
 } from 'react-router-dom'
 
 import { supabase } from './lib/supabase'
-import Login from './pages/Login'
+import Login from './pages/login'
 import Register from './pages/Register'
 import Checkout from './pages/Checkout'
 import MyOrders from './pages/MyOrders'
