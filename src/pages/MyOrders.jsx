@@ -52,13 +52,13 @@ function MyOrders() {
   }
 
   function getStatus(status) {
-    const value = (status || 'Pending').toLowerCase()
+    const value = (status || 'Pending').toLowerCase().trim()
 
-    if (value.includes('deliver')) return 4
+    if (value.includes('cancel')) return -1
     if (value.includes('out for delivery')) return 3
+    if (value.includes('delivered')) return 4
     if (value.includes('shipped')) return 2
     if (value.includes('confirm')) return 1
-    if (value.includes('cancel')) return -1
 
     return 0
   }
@@ -72,11 +72,19 @@ function MyOrders() {
   ]
 
   if (loading) {
-    return <h2 style={{ textAlign: 'center', marginTop: 80 }}>Loading your orders...</h2>
+    return (
+      <h2 style={{ textAlign: 'center', marginTop: 80 }}>
+        Loading your orders...
+      </h2>
+    )
   }
 
   if (error) {
-    return <h3 style={{ textAlign: 'center', color: 'red' }}>{error}</h3>
+    return (
+      <h3 style={{ textAlign: 'center', color: 'red' }}>
+        {error}
+      </h3>
+    )
   }
 
   return (
@@ -86,7 +94,10 @@ function MyOrders() {
       padding: '35px 5%',
       fontFamily: 'Arial, sans-serif'
     }}>
-      <h1 style={{ color: '#222', marginBottom: 8 }}>My Orders</h1>
+      <h1 style={{ color: '#222', marginBottom: 8 }}>
+        My Orders
+      </h1>
+
       <p style={{ color: '#777', marginBottom: 30 }}>
         Track your purchases and delivery updates
       </p>
@@ -100,7 +111,9 @@ function MyOrders() {
         }}>
           <h2>No orders yet!</h2>
           <p>Start shopping to see your orders here.</p>
-          <Link to="/" style={{ color: '#6c4de6' }}>Continue Shopping</Link>
+          <Link to="/" style={{ color: '#6c4de6' }}>
+            Continue Shopping
+          </Link>
         </div>
       ) : (
         orders.map(order => {
@@ -124,7 +137,10 @@ function MyOrders() {
                 paddingBottom: 18
               }}>
                 <div>
-                  <h3 style={{ margin: 0 }}>Order #{String(order.id).slice(0, 8)}</h3>
+                  <h3 style={{ margin: 0 }}>
+                    Order #{String(order.id).slice(0, 8)}
+                  </h3>
+
                   <p style={{ color: '#888', marginBottom: 0 }}>
                     Ordered on {new Date(order.created_at).toLocaleDateString('en-IN')}
                   </p>
@@ -143,7 +159,9 @@ function MyOrders() {
                 </div>
               </div>
 
-              <h3 style={{ marginTop: 22 }}>Items Ordered</h3>
+              <h3 style={{ marginTop: 22 }}>
+                Items Ordered
+              </h3>
 
               {items.map((item, index) => (
                 <div key={index} style={{
@@ -169,10 +187,14 @@ function MyOrders() {
                     <h4 style={{ margin: '0 0 8px' }}>
                       {item.name || item.title || 'Product'}
                     </h4>
+
                     <p style={{ color: '#777', margin: 0 }}>
                       Quantity: {item.quantity || 1}
                     </p>
-                    <strong>₹{Number(item.price || 0).toLocaleString('en-IN')}</strong>
+
+                    <strong>
+                      ₹{Number(item.price || 0).toLocaleString('en-IN')}
+                    </strong>
                   </div>
                 </div>
               ))}
@@ -186,16 +208,20 @@ function MyOrders() {
                 <h3 style={{ margin: '0 0 8px', color: '#5935b5' }}>
                   Estimated Delivery
                 </h3>
+
                 <h2 style={{ margin: 0 }}>
                   {deliveryDate(order)}
                 </h2>
+
                 <p style={{ color: '#777', marginBottom: 0 }}>
                   Estimated 5 days after order placement
                 </p>
               </div>
 
               {currentStep === -1 ? (
-                <h3 style={{ color: '#c62828' }}>This order has been cancelled.</h3>
+                <h3 style={{ color: '#c62828' }}>
+                  This order has been cancelled.
+                </h3>
               ) : (
                 <div style={{ marginTop: 25 }}>
                   <h3>Order Tracking</h3>
@@ -223,6 +249,7 @@ function MyOrders() {
                         }}>
                           {index <= currentStep ? '✓' : index + 1}
                         </div>
+
                         <p style={{
                           fontSize: 11,
                           color: index <= currentStep ? '#16833b' : '#888'
@@ -240,8 +267,14 @@ function MyOrders() {
                 marginTop: 20,
                 paddingTop: 18
               }}>
-                <p><strong>Delivery Address:</strong> {order.address}</p>
-                <p><strong>Phone:</strong> {order.phone}</p>
+                <p>
+                  <strong>Delivery Address:</strong> {order.address}
+                </p>
+
+                <p>
+                  <strong>Phone:</strong> {order.phone}
+                </p>
+
                 <h2 style={{ color: '#5935b5' }}>
                   Total: ₹{Number(order.total || 0).toLocaleString('en-IN')}
                 </h2>
