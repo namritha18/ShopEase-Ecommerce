@@ -59,6 +59,18 @@ function Home({ cart, setCart }) {
   const [isAdmin, setIsAdmin] = useState(false)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [search, setSearch] = useState('')
+  const [cartMessage, setCartMessage] = useState('')
+
+  // Automatically hide cart message
+  useEffect(() => {
+    if (!cartMessage) return
+
+    const timer = setTimeout(() => {
+      setCartMessage('')
+    }, 2500)
+
+    return () => clearTimeout(timer)
+  }, [cartMessage])
 
   useEffect(() => {
     let active = true
@@ -142,7 +154,7 @@ function Home({ cart, setCart }) {
       setCart([...cart, { ...product, quantity: 1 }])
     }
 
-    alert('Product added to cart!')
+    setCartMessage(`${product.name} added to your cart.`)
   }
 
   const filteredProducts = products.filter((product) =>
@@ -227,6 +239,30 @@ function Home({ cart, setCart }) {
           )}
         </div>
       </nav>
+
+      {/* CART MESSAGE */}
+      {cartMessage && (
+        <div
+          role="status"
+          style={{
+            position: 'fixed',
+            top: '85px',
+            right: '25px',
+            background: '#ffffff',
+            color: '#222222',
+            padding: '14px 22px',
+            borderRadius: '8px',
+            boxShadow: '0 4px 15px rgba(0,0,0,0.15)',
+            zIndex: 9999,
+            borderLeft: '4px solid #28a745'
+          }}
+        >
+          <strong>Added to cart!</strong>
+          <p style={{ margin: '5px 0 0', fontSize: '14px' }}>
+            {cartMessage}
+          </p>
+        </div>
+      )}
 
       {/* HERO SECTION */}
       <section className="hero">

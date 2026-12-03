@@ -39,17 +39,22 @@ function MyOrders() {
       setLoading(false)
     }
   }
+    function deliveryDate(order) {
+  const date = order.estimated_delivery_date
+    ? new Date(`${order.estimated_delivery_date}T00:00:00`)
+    : new Date(order.created_at)
 
-  function deliveryDate(order) {
-    const date = new Date(order.created_at)
+  if (!order.estimated_delivery_date) {
     date.setDate(date.getDate() + 5)
-
-    return date.toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    })
   }
+
+  return date.toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  })
+}
+  
 
   function getStatus(status) {
     const value = (status || 'Pending').toLowerCase().trim()

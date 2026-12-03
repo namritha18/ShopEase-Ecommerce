@@ -28,13 +28,15 @@ function AdminDashboard() {
     if (userError || !user) {
       navigate('/login', { replace: true })
       return
+      <div style={{ padding: 30, background: 'white', color: 'black' }}>
+  ADMIN DASHBOARD PAGE IS OPENING
+</div>
     }
 
     setAdminEmail(user.email || 'Admin')
 
     const { data: isAdmin, error: adminError } =
       await supabase.rpc('is_admin')
-
     if (adminError || isAdmin !== true) {
       setError('You are not authorized to access the Admin Dashboard.')
       setLoading(false)

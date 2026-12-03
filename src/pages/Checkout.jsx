@@ -12,6 +12,7 @@ function Checkout({ cart, setCart }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [orderSuccess, setOrderSuccess] = useState(false)
+  const [deliveryDate, setDeliveryDate] = useState('')
 
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -40,6 +41,18 @@ function Checkout({ cart, setCart }) {
         return
       }
 
+      // Calculate delivery date: 5 days after order placement
+      const estimatedDate = new Date()
+      estimatedDate.setDate(estimatedDate.getDate() + 5)
+
+      // Save date in local YYYY-MM-DD format
+      const year = estimatedDate.getFullYear()
+      const month = String(estimatedDate.getMonth() + 1).padStart(2, '0')
+      const day = String(estimatedDate.getDate()).padStart(2, '0')
+
+      const savedDeliveryDate = `${year}-${month}-${day}`
+      console.log('Delivery date being saved:', savedDeliveryDate)
+
       const { error: orderError } = await supabase
         .from('orders')
         .insert([
@@ -51,13 +64,22 @@ function Checkout({ cart, setCart }) {
             address: address.trim(),
             items: cart,
             total: total,
-            status: 'Pending'
+            status: 'Pending',
+            estimated_delivery_date: savedDeliveryDate
           }
         ])
 
       if (orderError) {
         throw orderError
       }
+
+      setDeliveryDate(
+        estimatedDate.toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })
+      )
 
       setCart([])
       setOrderSuccess(true)
@@ -168,8 +190,6 @@ function Checkout({ cart, setCart }) {
 
       </div>
 
-      {/* ORDER SUCCESS POPUP */}
-
       {orderSuccess && (
         <div className="success-overlay">
 
@@ -190,8 +210,21 @@ function Checkout({ cart, setCart }) {
               Order Status: Pending
             </p>
 
+            <p>
+              <strong>Estimated Delivery:</strong>
+              <br />
+              {deliveryDate}
+            </p>
+
+            <button
+              onClick={() => navigate('/my-orders')}
+            >
+              View My Orders
+            </button>
+
             <button
               onClick={() => navigate('/')}
+              style={{ marginTop: 10 }}
             >
               Continue Shopping
             </button>
